@@ -47,3 +47,10 @@ services:
       dockerfile: fastapi/Dockerfile
     ports:
       - "1230:8000"
+
+  express:
+    build:
+      context: .
+      dockerfile: express/Dockerfile
+    ports:
+      - "3011:3000"
