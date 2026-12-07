@@ -16,3 +16,27 @@ services:
     container_name: na_client_mony
     ports:
       - "71:80"
+
+  postgresql:
+    build:
+      context: .
+      dockerfile: postgresql/Dockerfile
+    container_name: postgresql
+    environment:
+      - POSTGRES_USER=$POSTGRES_USER
+      - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
+      - POSTGRES_DB=database
+
+    ports:
+      - "5432:5432"
+
+  mongodb:
+    build:
+      context: .
+      dockerfile: mongodb/Dockerfile
+    container_name: mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=$MONGO_INITDB_ROOT_USERNAME
+      - MONGO_INITDB_ROOT_PASSWORD=$MONGO_INITDB_ROOT_PASSWORD
+    ports:
+      - "27017:27017"
