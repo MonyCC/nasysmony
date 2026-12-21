@@ -8,10 +8,10 @@ PASSWORD = os.getenv("POSTGRES_PASSWORD", "12345")
 HOST = None
 if os.path.exists("/.dockerenv"):
     HOST = "postgresql_mony"
-    PORT = 5432          # container-to-container: internal port
 else:
     HOST = "localhost"
-    PORT = 5009          # from the host machine: published port
+    
+PORT = 5009          # from the host machine: published port
 DATABASE = "database"
 
 POSTGRESQL_URI = f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}/{DATABASE}"
