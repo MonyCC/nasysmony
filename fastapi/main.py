@@ -3,6 +3,9 @@ from fastapi import FastAPI, Response, status
 
 app = FastAPI()
 
+@app.on_event("startup")
+async def startup():
+    await create_table()
 
 @app.post("/create_user")
 async def _(username, password):
