@@ -7,7 +7,7 @@ USERNAME = "admin"
 PASSWORD = "12345"
 HOST = None
 if os.path.exists("/.dockerenv"):
-    HOST = "postgres"
+    HOST = "postgresql_mony"
 else:
     HOST = "localhost"
 PORT = 5432
