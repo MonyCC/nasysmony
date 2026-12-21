@@ -28,7 +28,7 @@ services:
       - POSTGRES_DB=database
 
     ports:
-      - "5432:5432"
+      - "5009:5432"
 
   mongodb:
     build:
