@@ -10,7 +10,7 @@ if os.path.exists("/.dockerenv"):
     HOST = "postgresql_mony"
 else:
     HOST = "localhost"
-PORT = 5432
+PORT = 5009
 DATABASE = "database"
 
 POSTGRESQL_URI = f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}/{DATABASE}"
