@@ -23,7 +23,7 @@ async def create_table():
     CREATE TABLE IF NOT EXISTS users (
         id SERIAL PRIMARY KEY,
         username VARCHAR(50) NOT NULL UNIQUE,
-        password VARCHAR(50) NOT NULL
+        password VARCHAR(64) NOT NULL
     )
     """
     conn = await asyncpg.connect(POSTGRESQL_URI)

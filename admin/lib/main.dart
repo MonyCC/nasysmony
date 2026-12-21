@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:dio/dio.dart';
 
 // Change this to your backend address:
 //   real phone / any device -> 'http://<server-ip>:1230'
 //   Android emulator + backend on your PC -> 'http://10.0.2.2:1230'
-const String baseUrl = 'http://server-1:1230';
+// On web, call the API on the same machine that served the page.
+// On phone/desktop, use the server address.
+final String baseUrl =
+    kIsWeb ? 'http://${Uri.base.host}:1230' : 'http://server-1:1230';
 
 void main() {
   runApp(const MyApp());
