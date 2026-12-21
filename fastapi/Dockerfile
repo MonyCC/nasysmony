@@ -4,7 +4,7 @@ COPY fastapi/ fastapi/
 
 WORKDIR /
 
-RUN pip3 install fastapi[standard]
+RUN pip3 install fastapi[standard] asyncpg 
 
 EXPOSE 8000
 
